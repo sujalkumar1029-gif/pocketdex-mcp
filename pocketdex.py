@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Iterator
 
-VERSION = "0.2.2"
+VERSION = "0.2.3"
 SCHEMA_VERSION = "1"
 
 PACKAGE_DIR = Path(__file__).resolve().parent

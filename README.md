@@ -6,6 +6,8 @@
 [![Glama](https://glama.ai/mcp/servers/sujalkumar1029-gif/pocketdex-mcp/badges/score.svg)](https://glama.ai/mcp/servers/sujalkumar1029-gif/pocketdex-mcp)
 [![M8ven Score](https://m8ven.ai/badge/mcp/sujalkumar1029-gif-pocketdex-mcp-93cdxx?v=0e3c1bdd2d4681c1342043dfadede214)](https://m8ven.ai/mcp/sujalkumar1029-gif-pocketdex-mcp-93cdxx?s=readme)
 
+<!-- mcp-name: io.github.sujalkumar1029-gif/pocketdex-mcp -->
+
 A tiny local code index for AI agents, served over MCP. One Python file, no
 dependencies, no background server, no vectors — just SQLite FTS5.
 

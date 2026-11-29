@@ -49,7 +49,7 @@ Once `pocketdex-mcp` is on PyPI, add a `server.json` and publish it:
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.sujalkumar1029-gif/pocketdex-mcp",
   "description": "Dependency-free local code index over MCP: one SQLite FTS5 database per project, ranked snippets, incremental re-indexing.",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "repository": {
     "url": "https://github.com/sujalkumar1029-gif/pocketdex-mcp",
     "source": "github"
@@ -58,7 +58,7 @@ Once `pocketdex-mcp` is on PyPI, add a `server.json` and publish it:
     {
       "registryType": "pypi",
       "identifier": "pocketdex-mcp",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "transport": {
         "type": "stdio"
       },
@@ -98,6 +98,6 @@ These are worth submitting after PyPI is live:
 - [x] M8ven claimed + README badge
 - [x] awesome-mcp-servers PR open, mergeable
 - [x] PyPI trusted publisher configured
-- [x] PyPI package published (0.2.1 adds the `pocketdex-mcp` command; 0.2.2 keeps installed indexes in `~/.local/share`)
+- [x] PyPI package published (0.2.3 includes the `mcp-name` marker for registry verification)
 - [ ] Official MCP registry entry
 - [ ] Smithery / PulseMCP / mcp.so

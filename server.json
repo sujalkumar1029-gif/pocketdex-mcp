@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sujalkumar1029-gif/pocketdex-mcp",
+  "title": "PocketDex",
+  "description": "Dependency-free local code index over MCP: FTS5 search, ranked snippets, per-project DBs.",
+  "repository": {
+    "url": "https://github.com/sujalkumar1029-gif/pocketdex-mcp",
+    "source": "github"
+  },
+  "version": "0.2.3",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "pocketdex-mcp",
+      "version": "0.2.3",
+      "transport": {
+        "type": "stdio"
+      },
+      "runtimeHint": "uvx"
+    }
+  ]
+}
