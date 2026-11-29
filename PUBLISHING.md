@@ -42,18 +42,21 @@ Then update the README install section to lead with `uvx pocketdex-mcp`.
 
 ## 2. Official MCP registry
 
-Once `pocketdex-mcp` is on PyPI, add a `server.json` and publish it:
+The package is on PyPI and `server.json` is already in the repo. Keep the
+`description` under 100 characters, and bump both `version` fields together on
+each release:
 
 ```json
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.sujalkumar1029-gif/pocketdex-mcp",
-  "description": "Dependency-free local code index over MCP: one SQLite FTS5 database per project, ranked snippets, incremental re-indexing.",
-  "version": "0.2.3",
+  "title": "PocketDex",
+  "description": "Dependency-free local code index over MCP: FTS5 search, ranked snippets, per-project DBs.",
   "repository": {
     "url": "https://github.com/sujalkumar1029-gif/pocketdex-mcp",
     "source": "github"
   },
+  "version": "0.2.3",
   "packages": [
     {
       "registryType": "pypi",
