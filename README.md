@@ -168,6 +168,31 @@ Tools exposed:
 | `search` | Keyword/identifier search in one project, with snippets. |
 | `stats` | Every indexed project, its DB path, file/chunk counts, size. |
 
+### Hosted Arcade gateway (optional)
+
+For agent workflows that combine issue triage with local code search, a hosted
+Arcade gateway named **PocketDex** is also available:
+
+```
+https://api.arcade.dev/mcp/gw_3MlZXEarW1Uxi4nJcDA8O9fRNkL
+```
+
+It bundles six read-only Linear/GitHub tools for weekly triage: issue listing,
+issue querying, issue details, repository details, and Linear document search.
+Add it to any MCP client that supports Streamable HTTP + OAuth.
+
+In ChatGPT: **Plugins → Add custom MCP server**, name it `PocketDex`, paste the
+URL above, set authentication to **OAuth**, then **Create as a plugin**.
+
+In OpenCode:
+
+```bash
+opencode mcp add pocketdex --global --url https://api.arcade.dev/mcp/gw_3MlZXEarW1Uxi4nJcDA8O9fRNkL
+```
+
+This gateway is separate from the local server above. Use `pocketdex serve` to
+expose PocketDex's own `index_project`, `search`, and `stats` tools.
+
 ## Reproduce the numbers
 
 ```bash
@@ -210,9 +235,10 @@ python3 -m pip install pytest
 python3 -m pytest -q
 ```
 
-11 tests: indexing, ignored dirs, binary skip, incremental re-index, deletion,
-path filters, stats, per-project isolation, latest-project selection, and a
-real MCP stdio handshake (initialize → tools/list → tools/call).
+14 tests: indexing, ignored dirs, binary skip, incremental re-index, deletion,
+path filters, stats, per-project isolation, latest-project selection, data-dir
+selection for clones vs installed packages, and a real MCP stdio handshake
+(initialize → tools/list → tools/call).
 
 ## Status
 
