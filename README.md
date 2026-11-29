@@ -8,6 +8,8 @@
 
 <!-- mcp-name: io.github.sujalkumar1029-gif/pocketdex-mcp -->
 
+Also listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/).
+
 A tiny local code index for AI agents, served over MCP. One Python file, no
 dependencies, no background server, no vectors — just SQLite FTS5.
 

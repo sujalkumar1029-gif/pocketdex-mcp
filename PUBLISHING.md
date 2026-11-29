@@ -99,5 +99,5 @@ These are worth submitting after PyPI is live:
 - [x] awesome-mcp-servers PR open, mergeable
 - [x] PyPI trusted publisher configured
 - [x] PyPI package published (0.2.3 includes the `mcp-name` marker for registry verification)
-- [ ] Official MCP registry entry
+- [x] Official MCP registry entry (`io.github.sujalkumar1029-gif/pocketdex-mcp@0.2.3`, active)
 - [ ] Smithery / PulseMCP / mcp.so
