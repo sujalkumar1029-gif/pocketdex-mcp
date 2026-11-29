@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Iterator
 
-VERSION = "0.2.1"
+VERSION = "0.2.2"
 SCHEMA_VERSION = "1"
 
 PACKAGE_DIR = Path(__file__).resolve().parent
@@ -35,13 +35,16 @@ def default_data_dir() -> Path:
     env = os.environ.get("POCKETDEX_DATA")
     if env:
         return Path(env).expanduser()
-    local = PACKAGE_DIR / "data" / "projects"
-    try:
-        local.parent.mkdir(parents=True, exist_ok=True)
-        if os.access(local.parent, os.W_OK):
+    # A source checkout has pyproject.toml next to pocketdex.py. A wheel
+    # installed by pip/uvx does not, and its archive path is a cache that can
+    # be wiped on upgrade, so never keep indexes there.
+    if (PACKAGE_DIR / "pyproject.toml").exists():
+        local = PACKAGE_DIR / "data" / "projects"
+        try:
+            local.parent.mkdir(parents=True, exist_ok=True)
             return local
-    except OSError:
-        pass
+        except OSError:
+            pass
     return Path("~/.local/share/pocketdex/projects").expanduser()
 
 # Directories that never contain hand-written source worth indexing.

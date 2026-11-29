@@ -61,9 +61,9 @@ PocketDex/
 - There is no central registry that can drift out of sync.
 
 Override the location with `--data-dir` or `POCKETDEX_DATA`. Run from a clone,
-data stays in `data/projects/` (gitignored). Installed as a package, it falls
-back to `~/.local/share/pocketdex/projects/` because site-packages is not
-writable.
+data stays in `data/projects/` (gitignored). Installed from PyPI, it uses
+`~/.local/share/pocketdex/projects/`, so upgrading or clearing the uv cache
+never touches your index.
 
 `rg` is still the right tool for one known symbol. PocketDex is for exploring
 an unfamiliar repo without paying for whole files.

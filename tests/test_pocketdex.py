@@ -251,3 +251,32 @@ def test_mcp_unknown_method(data_dir: Path) -> None:
         assert response["error"]["code"] == -32601
     finally:
         client.close()
+
+
+def test_default_data_dir_clone(monkeypatch, tmp_path: Path) -> None:
+    clone = tmp_path / "clone"
+    clone.mkdir()
+    (clone / "pyproject.toml").write_text("")
+    monkeypatch.setattr(pocketdex, "PACKAGE_DIR", clone)
+    monkeypatch.delenv("POCKETDEX_DATA", raising=False)
+    assert pocketdex.default_data_dir() == clone / "data" / "projects"
+
+
+def test_default_data_dir_installed(monkeypatch, tmp_path: Path) -> None:
+    site_packages = tmp_path / "site-packages"
+    site_packages.mkdir()
+    home = tmp_path / "home"
+    home.mkdir()
+    monkeypatch.setattr(pocketdex, "PACKAGE_DIR", site_packages)
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.delenv("POCKETDEX_DATA", raising=False)
+    assert (
+        pocketdex.default_data_dir()
+        == home / ".local" / "share" / "pocketdex" / "projects"
+    )
+
+
+def test_default_data_dir_env(monkeypatch, tmp_path: Path) -> None:
+    custom = tmp_path / "custom"
+    monkeypatch.setenv("POCKETDEX_DATA", str(custom))
+    assert pocketdex.default_data_dir() == custom
