@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pocketdex-mcp"
-version = "0.2.0"
+version = "0.2.1"
 description = "A tiny local code index served over MCP, built on SQLite FTS5"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -26,6 +26,7 @@ Issues = "https://github.com/sujalkumar1029-gif/pocketdex-mcp/issues"
 
 [project.scripts]
 pocketdex = "pocketdex:main"
+pocketdex-mcp = "pocketdex:main"
 
 [tool.setuptools]
 py-modules = ["pocketdex"]

@@ -70,18 +70,31 @@ an unfamiliar repo without paying for whole files.
 
 ## Install
 
-There is nothing to install. Clone the repo and run it:
+The package is on PyPI. Run it without a permanent install:
+
+```bash
+uvx pocketdex-mcp --help
+uvx pocketdex-mcp index ~/Projects/my-app
+uvx pocketdex-mcp serve
+```
+
+Or install it once:
+
+```bash
+pip install pocketdex-mcp
+pocketdex --help
+```
+
+`uvx` caches the package, so subsequent runs are instant. If your MCP client
+does not inherit your shell `PATH`, use the absolute path to `uvx` in the
+config below.
+
+Prefer a clone? It is one file with no dependencies:
 
 ```bash
 git clone https://github.com/sujalkumar1029-gif/pocketdex-mcp.git
 cd pocketdex-mcp
 python3 pocketdex.py --help
-```
-
-Or run it straight from Git with `uv`:
-
-```bash
-uvx --from git+https://github.com/sujalkumar1029-gif/pocketdex-mcp pocketdex index ~/Projects/my-app
 ```
 
 Requirements: Python 3.10+ and SQLite built with FTS5 (standard in CPython
@@ -133,12 +146,15 @@ Add this to your MCP client's config (for example
 {
   "mcpServers": {
     "pocketdex": {
-      "command": "python3",
-      "args": ["/absolute/path/to/pocketdex.py", "serve"]
+      "command": "uvx",
+      "args": ["pocketdex-mcp", "serve"]
     }
   }
 }
 ```
+
+If you run from a clone instead, use `"command": "python3"` and
+`"args": ["/absolute/path/to/pocketdex.py", "serve"]`.
 
 Tools exposed:
 
